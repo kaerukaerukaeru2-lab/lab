@@ -163,7 +163,7 @@ h3.bmh{font-size:18px;margin:22px 0 10px}
 <div class="note"><b>MDファイルを開く</b><br>端末のMD／txtをそのまま読めます。読み上げもできます。ファイル名は s1e02.md のように話ごとのIDにしてください。<input type="file" id="rFile" accept=".md,.txt,text/plain,text/markdown"></div>
 </div></section>
 
-<footer>© ただこい（試作版 v0.2）</footer>
+<footer>© ただこい（試作版 v0.3）</footer>
 
 <div class="rd" id="rd"><div class="rbar"><button class="g" id="rClose">戻る</button><button id="rPlay">読み上げ</button><button class="g" id="rMinus">A−</button><button class="g" id="rPlus">A＋</button><select id="rRate" aria-label="速度"><option value="0.9">0.9倍</option><option value="1" selected>1倍</option><option value="1.2">1.2倍</option><option value="1.5">1.5倍</option></select><button class="g" id="rBm">栞</button><button class="g" id="rBl">栞一覧</button><button class="g" id="rExport">js書き出し</button></div><article class="rt" id="rt"></article></div>
 <div class="bp" id="bp"><div class="bph"><b>栞</b><button id="bpClose">閉じる</button></div><div id="bmPanel"></div></div>
@@ -188,7 +188,7 @@ var SEASONS = [
 var EPLIST = [{id:"s1e01", t:"S1 第1話 ただの小鳥と、貧乏リンカー"}];
 window.EPS = window.EPS || {};
 var rd = {els:[], idx:0, playing:false, id:"", title:"", text:"", tok:0, cur:-1, bm:{}};
-var pend = null;
+var pend = null, autoPlay = false;
 
 function $(i){ return document.getElementById(i); }
 function el(tag, cls, text){
@@ -317,18 +317,19 @@ function renderEp(id, title, text){
   art.appendChild(p);
  });
  rd.idx = parseInt(store("tk:" + id), 10) || 0;
- if (pend && pend.id === id){ rd.idx = pend.i; pend = null; }
+ if (pend && pend.id === id){ rd.idx = pend.i; pend = null; autoPlay = true; }
  if (rd.idx >= rd.els.length) rd.idx = 0;
  paintBm();
  $("rd").className = "rd on";
  mark(rd.idx, true);
+ if (autoPlay){ autoPlay = false; speakFrom(rd.idx); }
 }
 function openEp(id){
  if (window.EPS[id]){ renderEp(id, EPS[id].t, EPS[id].x); return; }
  var s = document.createElement("script");
  s.src = "data/" + id + ".js";
  s.onload = function(){ if (EPS[id]) renderEp(id, EPS[id].t, EPS[id].x); else showToast("本文データの形式が違います"); };
- s.onerror = function(){ pend = null; showToast("data/" + id + ".js がありません"); };
+ s.onerror = function(){ pend = null; autoPlay = false; showToast("data/" + id + ".js がありません"); };
  document.head.appendChild(s);
 }
 function exportJs(){
@@ -368,7 +369,7 @@ function bmGo(b){
  var readerOn = $("rd").className.indexOf("on") >= 0, k, known = !!window.EPS[b.id];
  $("bp").className = "bp";
  if (readerOn && rd.id === b.id && rd.els.length){
-  stopRead(); rd.idx = b.i; mark(b.i, true); return;
+  stopRead(); rd.idx = b.i; mark(b.i, true); speakFrom(b.i); return;
  }
  for (k = 0; k < EPLIST.length; k++){ if (EPLIST[k].id === b.id) known = true; }
  pend = {id:b.id, i:b.i};
