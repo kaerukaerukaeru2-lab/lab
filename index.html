@@ -1,584 +1,371 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0f172a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="My Eternal Memory">
-<title>My Eternal Memory</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ただこい｜ただの小鳥な相棒は、実はガチ恋天使です</title>
+<meta name="description" content="軽快コメディ＆冒険ファンタジー「ただこい」公式サイト（試作）。小説・設定資料を公開中。">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap');
-:root {
-  --bg:#0f172a;--surface:#1e293b;--surface2:#263145;--border:#334155;
-  --text:#f1f5f9;--text2:#94a3b8;--cyan:#22d3ee;--cyan-dim:rgba(34,211,238,0.12);
-  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
-  --green:#34d399;--green-dim:rgba(52,211,153,0.12);
-  --gray-dim:rgba(148,163,184,0.12);--red:#f87171;
-  --mono:'Space Mono',monospace;--sans:'Noto Sans JP',sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:2rem;}
-.app-header{background:rgba(15,23,42,0.97);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);padding:0.75rem 1rem;display:flex;align-items:center;justify-content:space-between;}
-.app-title{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:0.08em;}
-.app-title span{color:var(--text2);font-size:10px;display:block;margin-top:2px;font-family:var(--sans);}
-.header-actions{display:flex;gap:6px;}
-.btn-icon-sm{background:var(--surface);border:1px solid var(--border);color:var(--text2);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:4px;white-space:nowrap;}
-.btn-icon-sm:hover{border-color:var(--cyan);color:var(--cyan);}
-.btn-icon-sm.connected{border-color:var(--green);color:var(--green);}
-.main{padding:1rem;max-width:680px;margin:0 auto;}
-.input-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1rem 1.25rem;margin-bottom:1rem;}
-.input-card-label{font-size:11px;color:var(--cyan);letter-spacing:0.1em;font-family:var(--mono);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
-.input-card-label::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;display:inline-block;}
-textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text);font-size:15px;resize:none;min-height:90px;font-family:var(--sans);line-height:1.6;}
-textarea:focus{outline:none;border-color:var(--cyan);}
-textarea::placeholder{color:var(--text2);}
-.input-row{display:flex;gap:8px;align-items:center;margin-top:10px;}
-.cat-select{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-size:14px;font-family:var(--sans);}
-.cat-select:focus{outline:none;border-color:var(--cyan);}
-.btn-save{background:var(--cyan);color:#0f172a;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans);white-space:nowrap;}
-.btn-save:active{transform:scale(0.96);}
-.sync-status{margin-top:8px;font-size:11px;text-align:right;display:flex;align-items:center;justify-content:flex-end;gap:6px;}
-.sync-dot{width:6px;height:6px;border-radius:50%;}
-.sync-dot.ok{background:var(--green);}
-.sync-dot.warn{background:#fbbf24;}
-.sync-dot.syncing{background:var(--cyan);animation:pulse 1s infinite;}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
-.tts-bar{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:0.75rem 1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-.tts-label{font-size:11px;color:var(--text2);font-family:var(--mono);white-space:nowrap;}
-.char-slots{display:flex;gap:6px;flex:1;flex-wrap:wrap;}
-.char-slot{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;transition:all 0.15s;white-space:nowrap;color:var(--text2);}
-.char-slot[data-char="sakura"].active{border-color:#f9a8d4;color:#f9a8d4;background:rgba(249,168,212,0.12);}
-.char-slot[data-char="ritsu"].active{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);}
-.char-slot[data-char="glock"].active{border-color:var(--green);color:var(--green);background:var(--green-dim);}
-.btn-tts-play{background:var(--purple-dim);border:1px solid var(--purple);color:var(--purple);border-radius:10px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;}
-.btn-tts-stop{background:transparent;border:1px solid var(--border);color:var(--text2);border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;}
-.filter-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:0.75rem 1.25rem;margin-bottom:1rem;}
-.search-row{display:flex;gap:8px;align-items:center;}
-.search-input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:14px;font-family:var(--sans);}
-.search-input:focus{outline:none;border-color:var(--cyan);}
-.search-input::placeholder{color:var(--text2);}
-.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
-.tab{border-radius:20px;padding:5px 14px;font-size:12px;cursor:pointer;transition:all 0.15s;border:1px solid var(--border);color:var(--text2);background:var(--bg);}
-.tab[data-tab="すべて"].active{background:var(--gray-dim);border-color:#94a3b8;color:var(--text);}
-.tab[data-tab="憲法"].active{background:var(--cyan-dim);border-color:var(--cyan);color:var(--cyan);}
-.tab[data-tab="創作"].active{background:var(--purple-dim);border-color:var(--purple);color:var(--purple);}
-.tab[data-tab="日常"].active{background:var(--green-dim);border-color:var(--green);color:var(--green);}
-.cards-header{font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:8px;padding:0 4px;display:flex;justify-content:space-between;}
-.cards{display:flex;flex-direction:column;gap:10px;}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.25rem;animation:fadeIn 0.25s ease;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card[data-cat="憲法"]{border-left:3px solid var(--cyan);}
-.card[data-cat="創作"]{border-left:3px solid var(--purple);}
-.card[data-cat="日常"]{border-left:3px solid var(--green);}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-.card-text{font-size:14px;color:var(--text);line-height:1.7;flex:1;white-space:pre-wrap;word-break:break-word;}
-.card-actions{display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;}
-.btn-card{background:transparent;border:1px solid var(--border);color:var(--text2);border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;font-family:var(--sans);}
-.btn-card.read:hover{border-color:var(--purple);color:var(--purple);}
-.btn-card.del:hover{border-color:var(--red);color:var(--red);}
-.card-meta{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;}
-.badge{font-size:10px;padding:2px 9px;border-radius:10px;font-weight:500;}
-.badge-憲法{background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(34,211,238,0.3);}
-.badge-創作{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(167,139,250,0.3);}
-.badge-日常{background:var(--green-dim);color:var(--green);border:1px solid rgba(52,211,153,0.3);}
-.card-date{font-size:10px;color:var(--text2);font-family:var(--mono);}
-.card-drive{font-size:10px;color:var(--green);}
-.empty{text-align:center;padding:3rem 1rem;color:var(--text2);font-size:14px;}
-.empty-icon{font-size:36px;margin-bottom:10px;opacity:0.3;}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:1rem;}
-.modal-overlay.show{display:flex;}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.5rem;width:100%;max-width:420px;}
-.modal h2{font-size:15px;color:var(--cyan);font-family:var(--mono);margin-bottom:8px;}
-.modal p{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.6;}
-.modal input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:12px;font-family:var(--mono);margin-bottom:10px;}
-.modal input:focus{outline:none;border-color:var(--cyan);}
-.btn-clear{background:transparent;border:1px solid var(--red);color:var(--red);border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;width:100%;margin-bottom:10px;}
-.modal-actions{display:flex;gap:8px;justify-content:flex-end;}
-.btn-modal-cancel{background:transparent;border:1px solid var(--border);color:var(--text2);border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer;}
-.btn-modal-ok{background:var(--cyan);color:#0f172a;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;}
-.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:opacity 0.25s;pointer-events:none;z-index:999;white-space:nowrap;display:flex;align-items:center;gap:8px;}
-.toast.show{opacity:1;}
-.toast-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0;}
+:root{--ink:#1f2a44;--sky:#e6f2fb;--sky2:#bfe0f7;--card:#fff;--green:#6cbf5e;--yellow:#ffd54a;--blue:#3f8fe0;--pink:#ff8fb1;--mute:#566380}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:58px}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.85;font-size:16px;overflow-x:hidden}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:6px;align-items:center;padding:8px 12px;background:rgba(230,242,251,.92);border-bottom:2px solid var(--sky2);overflow-x:auto}
+.hd .logo{font-weight:800;white-space:nowrap;margin-right:6px}
+.hd a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:#fff}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px 60px;background:linear-gradient(#8ecbf2,#d7ecfa 70%,#eaf6e0);background-size:cover;background-position:center;overflow:hidden}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85;animation:drift 40s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:120px;height:34px;top:14%;left:-140px}
+.c1:before{width:50px;height:50px;left:16px;top:-24px}.c1:after{width:60px;height:60px;left:50px;top:-34px}
+.c2{width:160px;height:42px;top:34%;left:-180px;animation-duration:58s;animation-delay:-20s}
+.c2:before{width:60px;height:60px;left:22px;top:-30px}.c2:after{width:80px;height:80px;left:64px;top:-44px}
+@keyframes drift{to{transform:translateX(calc(100vw + 360px))}}
+.hero-in{position:relative;max-width:640px}
+.has-img .hero-in{background:rgba(255,255,255,.78);padding:22px 18px;border-radius:18px}
+.tag{display:inline-block;background:var(--yellow);font-weight:800;font-size:13px;padding:3px 14px;border-radius:999px;margin-bottom:14px}
+h1{margin:0;font-weight:800;line-height:1.3}
+h1 .a{display:block;font-size:clamp(17px,4.6vw,24px)}
+h1 .b{display:block;font-size:clamp(36px,11.5vw,64px);color:var(--blue);text-shadow:3px 3px 0 #fff}
+.lead{margin:16px 0 22px;font-weight:700}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer;padding:12px 24px;border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.bird{position:absolute;right:6%;bottom:10%;width:84px;animation:fly 3.2s ease-in-out infinite}
+@keyframes fly{50%{transform:translateY(-14px) rotate(-4deg)}}
+.scroll{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
+/* sections */
+section.sec{padding:56px 16px}
+section.sec:nth-of-type(even){background:#f4faff}
+.in{max-width:720px;margin:0 auto}
+.en{font-size:12px;letter-spacing:.2em;color:var(--blue);font-weight:800;margin:0}
+h2{font-size:26px;margin:0 0 18px;line-height:1.4}
+h2:after{content:"";display:block;width:48px;height:5px;border-radius:3px;background:var(--yellow);margin-top:6px}
+p{margin:0 0 1em}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in-v,.noio .rv{opacity:1;transform:none}
+/* chars */
+.chars{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.char{flex:none;width:210px;background:var(--card);border-radius:18px;padding:16px 14px;scroll-snap-align:start;text-align:center;box-shadow:0 4px 0 rgba(31,42,68,.08)}
+.ph{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#fff;overflow:hidden;position:relative}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.cn{font-weight:800;line-height:1.4}
+.cr{font-size:12px;color:var(--mute);margin-bottom:8px}
+.cd{font-size:14px;text-align:left;line-height:1.7}
+/* world */
+.rule{background:var(--card);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.rule>button{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;font:inherit;font-weight:800;padding:14px 16px;cursor:pointer;color:inherit;text-align:left}
+.rule>button:after{content:"＋";color:var(--blue)}
+.rule.open>button:after{content:"－"}
+.rule .rb{display:none;padding:0 16px 14px;font-size:15px}
+.rule.open .rb{display:block}
+/* seasons */
+.tl{border-left:4px solid var(--sky2);margin-left:8px;padding-left:18px}
+.ss{position:relative;background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.ss:before{content:"";position:absolute;left:-30px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--green);border:3px solid var(--sky)}
+.ss.now:before{background:var(--yellow)}
+.ss .sn{font-weight:800}
+.ss .st{font-size:13px;color:var(--mute)}
+/* novel list */
+.ep{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.ep small{display:block;font-weight:400;color:var(--mute)}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;font-size:14px}
+.note input{display:block;margin-top:8px;max-width:100%}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px 16px;font-size:13px}
+/* reader */
+.rd{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:20;background:#fcfcfa;overflow:auto}
+.rd.on{display:block}
+.rbar{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--sky2);display:flex;gap:6px;align-items:center;padding:8px 10px;flex-wrap:wrap}
+.rbar button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.rbar button.g{background:var(--sky2);color:var(--ink)}
+.rbar select{font:inherit;font-size:14px;padding:6px;border-radius:8px}
+.rt{max-width:640px;margin:0 auto;padding:20px 18px 90px;font-size:18px;line-height:2;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.rt h2{font-size:1.2em;margin:0 0 1.2em}
+.rt h2:after{display:none}
+.rt p{margin:0 0 .6em;text-indent:1em}
+.rt p.sep{text-align:center;text-indent:0;color:var(--mute);margin:1.2em 0}
+.rt .s{cursor:pointer}
+.rt .cur{background:var(--yellow)}
+#toast{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:90%}
+@media (prefers-reduced-motion:reduce){.cloud,.bird{animation:none}.rv{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="app-header">
-  <div class="app-title">MY ETERNAL MEMORY<span>永遠の記憶庫 v2.0</span></div>
-  <div class="header-actions">
-    <button class="btn-icon-sm" id="driveBtn" onclick="openDriveModal()">☁ Drive</button>
-    <button class="btn-icon-sm" onclick="downloadAll()">↓ DL</button>
-    <button class="btn-icon-sm" id="backupBtn" onclick="backupJSON()" style="border-color:#a78bfa;color:#a78bfa;">📦 保存</button>
-    <button class="btn-icon-sm" id="restoreBtn" onclick="document.getElementById('restoreInput').click()" style="border-color:#34d399;color:#34d399;">📂 復元</button>
-    <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="restoreJSON(this)">
-  </div>
+<div class="hd">
+<span class="logo">ただこい</span>
+<a href="#about">作品</a><a href="#story">STORY</a><a href="#chars">CHARACTER</a><a href="#world">設定資料</a><a href="#seasons">SEASON</a><a href="#novel">小説</a>
+</div>
+
+<header class="hero" id="hero">
+<span class="cloud c1"></span><span class="cloud c2"></span>
+<div class="hero-in">
+<span class="tag">軽快コメディ＆冒険ファンタジー</span>
+<h1><span class="a">ただの小鳥な相棒は、</span><span class="b">実はガチ恋天使です</span></h1>
+<p class="lead">返事のない卵を、温め続けた。<br>孵ったのは、燃費最悪の最強天使でした。</p>
+<div class="cta"><a class="btn y" href="#novel">小説を読む</a><a class="btn" href="#world">設定資料を見る</a></div>
+</div>
+<svg class="bird" viewBox="0 0 80 70" aria-hidden="true"><ellipse cx="38" cy="44" rx="26" ry="20" fill="#6cbf5e"/><circle cx="56" cy="26" r="16" fill="#ffd54a"/><path d="M69 26l11 4-11 5z" fill="#f08a3c"/><circle cx="60" cy="23" r="3" fill="#1f2a44"/><path d="M14 44c10-14 28-14 36-2-10 12-26 14-36 2z" fill="#3f8fe0"/></svg>
+<div class="scroll">▼ SCROLL</div>
 </header>
-<div class="main">
-  <div class="input-card">
-    <div class="input-card-label">NEW MEMORY</div>
-    <textarea id="newText" placeholder="ここに記憶を書き込んでください..."></textarea>
-    <div class="input-row">
-      <select class="cat-select" id="newCat">
-        <option value="憲法">📘 憲法</option>
-        <option value="創作">🎨 創作</option>
-        <option value="日常">🌿 日常</option>
-      </select>
-      <button class="btn-save" onclick="saveMemory()">✦ 保存</button>
-    </div>
-    <div class="sync-status">
-      <div class="sync-dot warn" id="syncDot"></div>
-      <span id="syncLabel" style="color:var(--text2)">準備中...</span>
-    </div>
-  </div>
-  <div class="tts-bar">
-    <div class="tts-label">TTS</div>
-    <div class="char-slots">
-      <div class="char-slot active" data-char="sakura" onclick="selectChar('sakura',this)">🌸 さくら</div>
-      <div class="char-slot" data-char="ritsu" onclick="selectChar('ritsu',this)">📖 律</div>
-      <div class="char-slot" data-char="glock" onclick="selectChar('glock',this)">⚙ グロック</div>
-    </div>
-    <button class="btn-tts-play" onclick="ttsPlayLast()">▶ 読む</button>
-    <button class="btn-tts-stop" onclick="ttsStop()">■</button>
-  </div>
-  <div class="filter-card">
-    <div class="search-row">
-      <input type="text" class="search-input" id="searchInput" placeholder="🔍 キーワードで検索..." oninput="renderCards()">
-    </div>
-    <div class="tabs">
-      <div class="tab active" data-tab="すべて" onclick="setTab('すべて',this)">すべて</div>
-      <div class="tab" data-tab="憲法" onclick="setTab('憲法',this)">📘 憲法</div>
-      <div class="tab" data-tab="創作" onclick="setTab('創作',this)">🎨 創作</div>
-      <div class="tab" data-tab="日常" onclick="setTab('日常',this)">🌿 日常</div>
-    </div>
-  </div>
-  <div class="cards-header">
-    <span id="countLabel">0 件の記憶</span>
-    <span id="driveStatusLabel" style="color:var(--text2)"></span>
-  </div>
-  <div class="cards" id="cards">
-    <div class="empty"><div class="empty-icon">✦</div>記憶がありません<br>最初の記憶を保存しましょう</div>
-  </div>
-</div>
 
-<!-- Drive Modal -->
-<div class="modal-overlay" id="driveModal">
-  <div class="modal">
-    <h2>☁ Google Drive 設定</h2>
-    <p>OAuthクライアントIDを入力してください。</p>
-    <input type="text" id="clientIdInput" placeholder="xxxxx.apps.googleusercontent.com">
-    <button class="btn-clear" onclick="clearDriveConfig()">🗑 保存済み設定をリセット</button>
-    <div class="modal-actions">
-      <button class="btn-modal-cancel" onclick="closeDriveModal()">キャンセル</button>
-      <button class="btn-modal-ok" onclick="saveDriveConfig()">保存してログイン</button>
-    </div>
-  </div>
-</div>
+<section class="sec" id="about"><div class="in rv">
+<p class="en">ABOUT</p><h2>作品紹介</h2>
+<p>卵から育てた相棒と組む人を、リンカーと呼ぶ世界。16歳のユウキが温め続けた卵から生まれたのは、チェルシー、通称チーちゃん。見た目はただの小鳥です。</p>
+<p>けれど人の姿になると、その正体は天使。本来はとんでもなく強いのに、燃費が悪すぎて毎回なぜか大騒動。悪気はないし、みんな最善を尽くしている。それでも毎回、騒動になるのです。</p>
+<p><b>全5シーズン・全65話、完結。</b>小説と設定資料を、ここで公開していきます。</p>
+</div></section>
 
-<div class="toast" id="toast"><div class="toast-dot"></div><span id="toastMsg"></span></div>
+<section class="sec" id="story"><div class="in rv">
+<p class="en">STORY</p><h2>あらすじ</h2>
+<p>返事のない卵を温め続けて、ようやく孵ったのがチェルシー。ただの小鳥のはずが、人の姿になると天使で、しかもガチ恋。</p>
+<p>騎士のアスティン、元素魔術師のリナを仲間に、ドタバタの冒険がはじまります。</p>
+</div></section>
+
+<section class="sec" id="chars"><div class="in rv">
+<p class="en">CHARACTER</p><h2>キャラクター</h2>
+<div class="chars" id="charList"></div>
+</div></section>
+
+<section class="sec" id="world"><div class="in rv">
+<p class="en">WORLD</p><h2>設定資料</h2>
+<div class="rule open"><button aria-expanded="true">リンカーとパートナー</button><div class="rb">卵から育てたパートナーと組む人を、リンカーと呼びます。使い魔ではなく、育てた信頼と愛情が土台。強くなるのも、マナが増えるのも、絆から。</div></div>
+<div class="rule"><button aria-expanded="false">卵はガチャのよう</button><div class="rb">卵の値段はさまざまで、安い卵からは鳥などが出やすく、高級卵からはドラゴンのようなレアも。ただし種類は最初から決まっておらず、相性から育っていきます。</div></div>
+<div class="rule"><button aria-expanded="false">第二形態</button><div class="rb">パートナーの変身先の総称です。大きくなるだけのタイプ、モンスター型、人型など、いろいろいます。</div></div>
+<div class="rule"><button aria-expanded="false">天使</button><div class="rb">卵の種類には存在しません。セレスティア教国の上層が古文献で知る程度で、庶民にとってはおとぎ話です。</div></div>
+<div class="rule"><button aria-expanded="false">舞台</button><div class="rb">レグリア王国の辺境の町ミルフォリアが拠点です。王都エルディアは馬車で三日、古代遺跡は北へ徒歩で一日。西にはセレスティア教国があり、古い文献と水晶信託の総本山があります。</div></div>
+<div class="rule"><button aria-expanded="false">お金の目安</button><div class="rb">銅貨・大銅貨・銀貨・大銀貨・金貨・大金貨の六種類。屋台の串焼きが銅貨二〜三枚、安宿の素泊まりが銀貨三枚。主人公たちは、だいたい素寒貧です。</div></div>
+</div></section>
+
+<section class="sec" id="seasons"><div class="in rv">
+<p class="en">SEASON</p><h2>シーズン</h2>
+<div class="tl" id="seasonList"></div>
+</div></section>
+
+<section class="sec" id="novel"><div class="in rv">
+<p class="en">NOVEL</p><h2>小説を読む</h2>
+<div id="epList"></div>
+<div class="note"><b>MDファイルを開く</b><br>端末のMD／txtをそのまま読めます。読み上げもできます。ファイル名は s1e02.md のように話ごとのIDにしてください。<input type="file" id="rFile" accept=".md,.txt,text/plain,text/markdown"></div>
+</div></section>
+
+<footer>© ただこい（試作版）</footer>
+
+<div class="rd" id="rd"><div class="rbar"><button class="g" id="rClose">戻る</button><button id="rPlay">読み上げ</button><button class="g" id="rMinus">A−</button><button class="g" id="rPlus">A＋</button><select id="rRate" aria-label="速度"><option value="0.9">0.9倍</option><option value="1" selected>1倍</option><option value="1.2">1.2倍</option><option value="1.5">1.5倍</option></select><button class="g" id="rExport">js書き出し</button></div><article class="rt" id="rt"></article></div>
+<div id="toast"></div>
 
 <script>
-let memories=[],activeTab='すべて',selectedChar='sakura';
-let driveAccessToken=null,driveFolderIds={},driveClientId='';
-let lastReadText='';
-const STORAGE_KEY='mem_eternal_v2',CONFIG_KEY='mem_drive_config';
+var HERO_IMG = "img/hero.webp";
+var CHARS = [
+ {n:"ユウキ", r:"リンカー・16歳", c:"#3f8fe0", i:"ユ", img:"img/yuuki.webp", d:"チェルシーの卵を、返事がなくても温め続けた少年。マナの容量は庶民の平均よりやや下ですが、絆の力でここまで来ました。"},
+ {n:"チェルシー（チーちゃん）", r:"鳥のパートナー／人間モードは天使", c:"#e0a800", i:"チ", img:"img/chelsea.webp", d:"丸っこい小鳥のパートナーで、ユウキを本気の恋人（番）だと思い込んでいます。天使の姿になると、とんでもなく強い。ただし燃費は最悪で、数分でマナ切れ。中身には、まだ秘密があるようで……。"},
+ {n:"アスティン", r:"貴族の四男・騎士", c:"#b5524e", i:"ア", img:"img/astin.webp", d:"リンカーではない真面目な騎士。いつも最善のつもりで動き、悪気ゼロのまま騒動を起こします。"},
+ {n:"リナ", r:"元素魔術師", c:"#7c5bd0", i:"リ", img:"img/rina.webp", d:"商人の家系で、数字と段取りに強い魔術師。パーティの現実担当です。"},
+ {n:"ロレンツ", r:"セレスティア教国の異端審問官", c:"#4a6a7a", i:"ロ", img:"img/lorenz.webp", d:"真面目だけれど抜けている、教国の調査役。嘘が極めて下手で、隠し事をすると声が裏返ります。"}
+];
+var SEASONS = [
+ {t:"シーズン1", s:"売れ残りの卵から、魔神との決着まで", st:"全13話・本文完成"},
+ {t:"シーズン2「家がほしい、と全員が言った」", s:"いわく付きの土地に、みんなの家を建てる", st:"全13話・本文完成"},
+ {t:"シーズン3「ただの小鳥、と言ってしまった」", s:"教国の調査団が来て、チェルシーが距離を取る", st:"全13話・本文完成"},
+ {t:"シーズン4「帰らない、と小鳥は言った」", s:"人と個人の決着", st:"全13話・本文完成"},
+ {t:"シーズン5（ファイナル）", s:"世界側の決着。ただいまを守る", st:"全13話・本文完成（完結）", now:1}
+];
+var EPLIST = [{id:"s1e01", t:"S1 第1話 ただの小鳥と、貧乏リンカー"}];
+window.EPS = window.EPS || {};
+var rd = {els:[], idx:0, playing:false, id:"", title:"", text:"", tok:0};
 
-const voice_settings={
-  sakura:{
-    name:'さくら',lang:'ja-JP',pitch:1.55,rate:1.18,volume:1.0,
-    intro:'はい！さくらが読みますよ～！楽しんでね！',
-    // 関西弁っぽくテンション高め・語尾に間
-    transform: (text) => text
-      .replace(/。/g, '。　')
-      .replace(/、/g, '、 ')
-      .replace(/！/g, '！ ')
-      .replace(/？/g, '？ ')
-      .replace(/です/g, 'です～')
-      .replace(/ます/g, 'ます～')
-      .replace(/ない/g, 'ないで')
-      .replace(/だ。/g, 'やで。')
-      .replace(/した。/g, 'しました～。'),
-    pitchVariants: [1.45, 1.55, 1.6, 1.5],
-    rateVariants: [1.1, 1.2, 1.15, 1.25]
-  },
-  ritsu:{
-    name:'律',lang:'ja-JP',pitch:0.9,rate:0.88,volume:1.0,
-    intro:'律です。丁寧にお読みします。',
-    // 標準語・落ち着いた間
-    transform: (text) => text
-      .replace(/。/g, '。  ')
-      .replace(/、/g, '、  ')
-      .replace(/！/g, '。')
-      .replace(/？/g, '。')
-      .replace(/
-/g, '。  '),
-    pitchVariants: [0.88, 0.92, 0.9, 0.85],
-    rateVariants: [0.85, 0.9, 0.88, 0.87]
-  },
-  glock:{
-    name:'グロック',lang:'ja-JP',pitch:0.6,rate:1.08,volume:1.0,
-    intro:'グロック、起動完了。データを解析し、読み上げます。',
-    // ロボっぽく句読点で区切り強調
-    transform: (text) => text
-      .replace(/。/g, '。  ……  ')
-      .replace(/、/g, '…… ')
-      .replace(/！/g, '。  ……  ')
-      .replace(/？/g, '……？  ')
-      .replace(/
-/g, '……  '),
-    pitchVariants: [0.6, 0.62, 0.58, 0.61],
-    rateVariants: [1.05, 1.1, 1.08, 1.06]
-  }
-};
-
-function loadLocal(){
-  try{
-    const raw=localStorage.getItem(STORAGE_KEY);
-    if(raw) memories=JSON.parse(raw);
-    const cfg=localStorage.getItem(CONFIG_KEY);
-    if(cfg){const c=JSON.parse(cfg);driveClientId=c.clientId||'';if(driveClientId)document.getElementById('clientIdInput').value=driveClientId;}
-    setSyncStatus('ok','ローカル保存済');
-  }catch(e){setSyncStatus('warn','ストレージ制限あり');}
-  renderCards();
+function $(i){ return document.getElementById(i); }
+function el(tag, cls, text){
+ var e = document.createElement(tag);
+ if (cls) e.className = cls;
+ if (text) e.textContent = text;
+ return e;
+}
+function showToast(m){
+ var t = $("toast"); t.textContent = m; t.style.display = "block";
+ clearTimeout(showToast.h);
+ showToast.h = setTimeout(function(){ t.style.display = "none"; }, 2400);
+}
+function store(k, v){
+ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; }
 }
 
-function saveLocal(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(memories));}catch(e){}}
-
-function clearDriveConfig(){
-  try{localStorage.removeItem(CONFIG_KEY);}catch(e){}
-  driveClientId='';
-  driveAccessToken=null;
-  document.getElementById('clientIdInput').value='';
-  showToast('Drive設定をリセットしました');
+/* ---- LP parts ---- */
+function buildChars(){
+ var box = $("charList");
+ CHARS.forEach(function(ch){
+  var card = el("div", "char");
+  var ph = el("div", "ph", ch.i);
+  ph.style.background = ch.c;
+  var im = new Image();
+  im.onload = function(){ ph.textContent = ""; ph.appendChild(im); };
+  im.alt = ch.n;
+  im.src = ch.img;
+  card.appendChild(ph);
+  card.appendChild(el("div", "cn", ch.n));
+  card.appendChild(el("div", "cr", ch.r));
+  card.appendChild(el("div", "cd", ch.d));
+  box.appendChild(card);
+ });
 }
-
-function setSyncStatus(type,label){
-  const dot=document.getElementById('syncDot'),lbl=document.getElementById('syncLabel');
-  dot.className='sync-dot';
-  const map={ok:'ok',drive:'ok',syncing:'syncing',warn:'warn',err:'warn'};
-  dot.classList.add(map[type]||'warn');
-  const colors={ok:'var(--green)',drive:'var(--cyan)',syncing:'var(--cyan)',warn:'#fbbf24',err:'var(--red)'};
-  lbl.style.color=colors[type]||'#fbbf24';
-  lbl.textContent=label;
+function buildSeasons(){
+ var box = $("seasonList");
+ SEASONS.forEach(function(s){
+  var d = el("div", s.now ? "ss now" : "ss");
+  d.appendChild(el("div", "sn", s.t));
+  d.appendChild(el("div", "", s.s));
+  d.appendChild(el("div", "st", s.st));
+  box.appendChild(d);
+ });
 }
-
-async function saveMemory(){
-  const text=document.getElementById('newText').value.trim();
-  const cat=document.getElementById('newCat').value;
-  if(!text){showToast('内容を入力してください');return;}
-  const now=new Date();
-  const mem={id:Date.now(),text,category:cat,date:now.toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}),dateISO:now.toISOString(),driveFile:null};
-  memories.unshift(mem);
-  saveLocal();
-  document.getElementById('newText').value='';
-  renderCards();
-  showToast('記憶を保存しました ✦');
-  ttsSay(voice_settings[selectedChar].intro, true);
-  if(driveAccessToken){
-    setSyncStatus('syncing','Driveに同期中...');
-    try{
-      await driveUploadMemory(mem);
-      await driveAppendMonthlyLog(mem);
-      setSyncStatus('drive','Drive同期済 ✓');
-      saveLocal();renderCards();
-    }catch(e){setSyncStatus('warn','Drive同期失敗');}
-  }
+function initAccordion(){
+ var rules = document.querySelectorAll(".rule"), k;
+ for (k = 0; k < rules.length; k++){
+  (function(r){
+   var b = r.getElementsByTagName("button")[0];
+   b.onclick = function(){
+    var open = r.className.indexOf("open") < 0;
+    r.className = open ? "rule open" : "rule";
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+   };
+  })(rules[k]);
+ }
 }
-
-function openDriveModal(){document.getElementById('driveModal').classList.add('show');}
-function closeDriveModal(){document.getElementById('driveModal').classList.remove('show');}
-
-function saveDriveConfig(){
-  driveClientId=document.getElementById('clientIdInput').value.trim();
-  if(!driveClientId){showToast('クライアントIDを入力してください');return;}
-  try{localStorage.setItem(CONFIG_KEY,JSON.stringify({clientId:driveClientId}));}catch(e){}
-  closeDriveModal();
-  driveLogin();
-}
-
-function driveLogin(){
-  if(!driveClientId){openDriveModal();return;}
-  const scope='https://www.googleapis.com/auth/drive.file';
-  const redirectUri='https://claude.ai';
-  const url=`https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(driveClientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token&scope=${encodeURIComponent(scope)}`;
-  window.open(url,'_blank');
-  showToast('Googleログイン画面を開きました');
-  setTimeout(()=>{
-    const token=prompt('ログイン後、URLの #access_token= 以降の値を貼り付けてください:');
-    if(token&&token.trim()) setDriveToken(token.trim());
-  },2000);
-}
-
-function setDriveToken(token){
-  driveAccessToken=token;
-  const btn=document.getElementById('driveBtn');
-  btn.classList.add('connected');
-  btn.textContent='✓ Drive接続済';
-  btn.onclick=driveLogout;
-  document.getElementById('driveStatusLabel').textContent='Drive連携中';
-  setSyncStatus('drive','Drive接続済 ✓');
-  showToast('Google Driveに接続しました ✓');
-  setupDriveFolders();
-}
-
-function driveLogout(){
-  driveAccessToken=null;driveFolderIds={};
-  const btn=document.getElementById('driveBtn');
-  btn.classList.remove('connected');
-  btn.textContent='☁ Drive';
-  btn.onclick=openDriveModal;
-  document.getElementById('driveStatusLabel').textContent='';
-  setSyncStatus('ok','ローカル保存済');
-  showToast('Driveから切断しました');
-}
-
-async function driveApi(path,method,body){
-  const res=await fetch('https://www.googleapis.com/drive/v3/'+path,{
-    method:method||'GET',
-    headers:{'Authorization':'Bearer '+driveAccessToken,'Content-Type':'application/json'},
-    body:body?JSON.stringify(body):undefined
+function initReveal(){
+ var items = document.querySelectorAll(".rv"), k;
+ if (!window.IntersectionObserver){ document.body.className += " noio"; return; }
+ var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+   if (e.isIntersecting){ e.target.className += " in-v"; io.unobserve(e.target); }
   });
-  if(!res.ok) throw new Error('Drive API '+res.status);
-  return res.json();
+ }, {threshold:0.12});
+ for (k = 0; k < items.length; k++) io.observe(items[k]);
+}
+function initHero(){
+ var t = new Image();
+ t.onload = function(){
+  var h = $("hero");
+  h.style.backgroundImage = "url(" + HERO_IMG + ")";
+  h.className += " has-img";
+ };
+ t.src = HERO_IMG;
 }
 
-async function driveMultipart(metadata,content){
-  const b='-------MEM314159';
-  const body=`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(metadata)}\r\n--${b}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n${content}\r\n--${b}--`;
-  const res=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{
-    method:'POST',
-    headers:{'Authorization':'Bearer '+driveAccessToken,'Content-Type':`multipart/related; boundary="${b}"`},
-    body
+/* ---- reader ---- */
+function setPlayLabel(){ $("rPlay").textContent = rd.playing ? "停止" : "読み上げ"; }
+function mark(i, scroll){
+ var c = document.querySelector(".rt .cur");
+ if (c) c.className = "s";
+ if (!rd.els[i]) return;
+ rd.els[i].className = "s cur";
+ if (scroll) rd.els[i].scrollIntoView({block:"center"});
+}
+function stopRead(){
+ rd.tok++; rd.playing = false;
+ try { window.speechSynthesis.cancel(); } catch(e){}
+ setPlayLabel();
+}
+function speakFrom(i){
+ if (!window.speechSynthesis){ showToast("このブラウザは読み上げに対応していません"); return; }
+ rd.tok++; var tok = rd.tok;
+ window.speechSynthesis.cancel();
+ rd.playing = true; setPlayLabel();
+ (function next(n){
+  if (tok !== rd.tok) return;
+  if (n >= rd.els.length){ rd.playing = false; rd.idx = 0; store("tk:" + rd.id, "0"); setPlayLabel(); showToast("読み終わりました"); return; }
+  rd.idx = n; mark(n, true); store("tk:" + rd.id, String(n));
+  var u = new SpeechSynthesisUtterance(rd.els[n].textContent);
+  u.lang = "ja-JP"; u.rate = parseFloat($("rRate").value);
+  u.onend = function(){ next(n + 1); };
+  u.onerror = function(){ if (tok === rd.tok) next(n + 1); };
+  window.speechSynthesis.speak(u);
+ })(i);
+}
+function renderEp(id, title, text){
+ stopRead();
+ rd.id = id; rd.title = title; rd.text = text; rd.els = [];
+ var art = $("rt"); art.innerHTML = "";
+ art.appendChild(el("h2", "", title));
+ text.replace(/\r/g, "").split("\n").forEach(function(line){
+  line = line.replace(/^[\s\u3000]+/, "").replace(/\s+$/, "");
+  if (!line) return;
+  if (/^[＊*]+$/.test(line)){ art.appendChild(el("p", "sep", "＊")); return; }
+  var p = el("p");
+  (line.match(/[^。！？]+[。！？]*[」』）]*|[。！？]+[」』）]*/g) || [line]).forEach(function(s){
+   var sp = el("span", "s", s);
+   sp.setAttribute("data-i", rd.els.length);
+   rd.els.push(sp); p.appendChild(sp);
   });
-  if(!res.ok) throw new Error('Upload '+res.status);
-  return res.json();
+  art.appendChild(p);
+ });
+ rd.idx = parseInt(store("tk:" + id), 10) || 0;
+ if (rd.idx >= rd.els.length) rd.idx = 0;
+ $("rd").className = "rd on";
+ mark(rd.idx, true);
 }
-
-async function setupDriveFolders(){
-  try{
-    for(const cat of ['すべて','憲法','創作','日常']) driveFolderIds[cat]=await getOrCreateFolder(cat);
-    showToast('Driveフォルダを準備しました ✓');
-  }catch(e){showToast('フォルダ作成失敗: '+e.message);}
+function openEp(id){
+ if (window.EPS[id]){ renderEp(id, EPS[id].t, EPS[id].x); return; }
+ var s = document.createElement("script");
+ s.src = "data/" + id + ".js";
+ s.onload = function(){ if (EPS[id]) renderEp(id, EPS[id].t, EPS[id].x); else showToast("本文データの形式が違います"); };
+ s.onerror = function(){ showToast("data/" + id + ".js がありません"); };
+ document.head.appendChild(s);
 }
-
-async function getOrCreateFolder(name){
-  const q=`name='${name}' and mimeType='application/vnd.google-apps.folder' and trashed=false`;
-  const res=await driveApi('files?q='+encodeURIComponent(q)+'&fields=files(id)');
-  if(res.files&&res.files.length>0) return res.files[0].id;
-  const colors={'すべて':'#9e9e9e','憲法':'#00bcd4','創作':'#9c27b0','日常':'#4caf50'};
-  const f=await driveApi('files','POST',{name,mimeType:'application/vnd.google-apps.folder'});
-  await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}`,{
-    method:'PATCH',
-    headers:{'Authorization':'Bearer '+driveAccessToken,'Content-Type':'application/json'},
-    body:JSON.stringify({folderColorRgb:colors[name]||'#9e9e9e'})
-  });
-  return f.id;
+function exportJs(){
+ if (!rd.id) return;
+ var js = 'window.EPS=window.EPS||{};window.EPS[' + JSON.stringify(rd.id) + ']={t:' + JSON.stringify(rd.title) + ',x:' + JSON.stringify(rd.text) + '};';
+ var a = document.createElement("a");
+ a.href = URL.createObjectURL(new Blob([js], {type:"text/javascript"}));
+ a.download = rd.id + ".js";
+ document.body.appendChild(a); a.click(); document.body.removeChild(a);
+ showToast(rd.id + ".js を書き出しました。data/ に置いてください");
 }
-
-async function driveUploadMemory(mem){
-  const folderId=driveFolderIds[mem.category];
-  if(!folderId) return;
-  const summary=mem.text.replace(/\n/g,'').substring(0,15);
-  const dateStr=mem.date.replace(/\//g,'-');
-  const fileName=`${mem.category}_${dateStr}_${summary}.txt`;
-  const content=`カテゴリ：${mem.category}\n保存日：${mem.date}\n\n${mem.text}`;
-  const result=await driveMultipart({name:fileName,parents:[folderId]},content);
-  mem.driveFile=result.id;
-}
-
-async function driveAppendMonthlyLog(mem){
-  const allId=driveFolderIds['すべて'];
-  if(!allId) return;
-  const now=new Date();
-  const ym=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-  const logName=`${ym}_All_Logs.txt`;
-  const q=`name='${logName}' and '${allId}' in parents and trashed=false`;
-  const res=await driveApi('files?q='+encodeURIComponent(q)+'&fields=files(id)');
-  const append=`\n【${mem.category}】${mem.date}\n${mem.text}\n${'─'.repeat(20)}\n`;
-  if(res.files&&res.files.length>0){
-    const fileId=res.files[0].id;
-    const old=await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,{headers:{'Authorization':'Bearer '+driveAccessToken}});
-    const oldText=await old.text();
-    await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,{
-      method:'PATCH',
-      headers:{'Authorization':'Bearer '+driveAccessToken,'Content-Type':'text/plain; charset=utf-8'},
-      body:oldText+append
-    });
-  }else{
-    await driveMultipart({name:logName,parents:[allId]},`マイ・エターナル・メモリー｜${ym} 月別ログ\n${'═'.repeat(20)}\n`+append);
-  }
-}
-
-function selectChar(char,el){
-  selectedChar=char;
-  document.querySelectorAll('.char-slot').forEach(s=>s.classList.remove('active'));
-  el.classList.add('active');
-  ttsSay(`${voice_settings[char].name}です。よろしく！`, true);
-}
-
-function getJaVoice(){
-  const voices=speechSynthesis.getVoices();
-  return voices.find(v=>v.lang==='ja-JP')||voices.find(v=>v.lang.startsWith('ja'))||null;
-}
-
-function splitIntoChunks(text){
-  // 句読点・改行・感嘆符で分割してチャンク配列に
-  const raw = text.replace(/\n/g,'。').split(/(?<=[。！？…]+)/g).filter(s=>s.trim().length>0);
-  return raw.length>0 ? raw : [text];
-}
-
-function ttsSay(text, isIntro=false){
-  if(!('speechSynthesis' in window)){showToast('TTS非対応');return;}
-  speechSynthesis.cancel();
-  const vc=voice_settings[selectedChar];
-  const jaVoice=getJaVoice();
-
-  // テキスト変換（キャラ個性）
-  const transformed = vc.transform ? vc.transform(text) : text;
-
-  if(isIntro){
-    // イントロは1発読み
-    const utt=new SpeechSynthesisUtterance(transformed);
-    utt.lang=vc.lang; utt.pitch=vc.pitch; utt.rate=vc.rate; utt.volume=vc.volume;
-    if(jaVoice) utt.voice=jaVoice;
-    speechSynthesis.speak(utt);
-    return;
-  }
-
-  // 本文：チャンク分割して抑揚をランダムに変化
-  const chunks=splitIntoChunks(transformed);
-  const variants=vc.pitchVariants||[vc.pitch];
-  const rateVariants=vc.rateVariants||[vc.rate];
-
-  chunks.forEach((chunk,i)=>{
-    const utt=new SpeechSynthesisUtterance(chunk);
-    utt.lang=vc.lang;
-    // チャンクごとにピッチ・レートを微妙に変化
-    utt.pitch=variants[i % variants.length];
-    utt.rate=rateVariants[i % rateVariants.length];
-    utt.volume=vc.volume;
-    if(jaVoice) utt.voice=jaVoice;
-    speechSynthesis.speak(utt);
-  });
-}
-
-function ttsPlayLast(){
-  if(lastReadText){ttsSay(lastReadText);return;}
-  if(memories.length>0){lastReadText=memories[0].text;ttsSay(lastReadText);}
-  else showToast('読み上げる記憶がありません');
-}
-function ttsStop(){speechSynthesis.cancel();}
-function ttsReadCard(text){lastReadText=text;ttsSay(text);}
-
-function setTab(tab,el){
-  activeTab=tab;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  renderCards();
-}
-
-function getFiltered(){
-  const kw=document.getElementById('searchInput').value.trim().toLowerCase();
-  return memories.filter(m=>{
-    const catOk=activeTab==='すべて'||m.category===activeTab;
-    const kwOk=!kw||m.text.toLowerCase().includes(kw)||m.category.includes(kw);
-    return catOk&&kwOk;
-  });
-}
-
-function renderCards(){
-  const filtered=getFiltered();
-  const container=document.getElementById('cards');
-  document.getElementById('countLabel').textContent=filtered.length+' 件の記憶';
-  if(!filtered.length){
-    container.innerHTML='<div class="empty"><div class="empty-icon">✦</div>記憶がありません<br>最初の記憶を保存しましょう</div>';
-    return;
-  }
-  container.innerHTML=filtered.map(m=>`
-    <div class="card" data-cat="${m.category}">
-      <div class="card-top">
-        <div class="card-text">${escHtml(m.text)}</div>
-        <div class="card-actions">
-          <button class="btn-card read" onclick="ttsReadCard(${JSON.stringify(m.text)})">▶</button>
-          <button class="btn-card" onclick="copyMem(${JSON.stringify(m.text)})">コピー</button>
-          <button class="btn-card del" onclick="deleteMem(${m.id})">削除</button>
-        </div>
-      </div>
-      <div class="card-meta">
-        <span class="badge badge-${m.category}">${m.category}</span>
-        <span class="card-date">${m.date}</span>
-        ${m.driveFile?'<span class="card-drive">☁ Drive済</span>':''}
-      </div>
-    </div>
-  `).join('');
-}
-
-function deleteMem(id){memories=memories.filter(m=>m.id!==id);saveLocal();renderCards();showToast('削除しました');}
-function copyMem(text){if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>showToast('コピーしました'));}
-
-function downloadAll(){
-  const filtered=getFiltered();
-  if(!filtered.length){showToast('データがありません');return;}
-  const now=new Date();
-  const dateStr=now.toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'});
-  let content='マイ・エターナル・メモリー｜エクスポート\n出力日時：'+dateStr+'\n件数：'+filtered.length+'件\n'+'═'.repeat(25)+'\n\n';
-  filtered.forEach((m,i)=>{content+=`【${i+1}】カテゴリ：${m.category}　保存日：${m.date}\n${m.text}\n${'─'.repeat(25)}\n\n`;});
-  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='永遠の記憶_'+now.toISOString().slice(0,10)+'.txt';
-  a.click();URL.revokeObjectURL(url);
-  showToast('ダウンロードしました');
-}
-
-function showToast(msg){
-  const t=document.getElementById('toast');
-  document.getElementById('toastMsg').textContent=msg;
-  t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2500);
-}
-
-
-function backupJSON(){
-  if(!memories.length){showToast('バックアップするデータがありません');return;}
-  const now=new Date();
-  const data={version:2,exportedAt:now.toISOString(),count:memories.length,memories};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download='eternal_memory_backup_'+now.toISOString().slice(0,10)+'.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('📦 バックアップ完了！Driveに保存してください');
-}
-
-function restoreJSON(input){
-  const file=input.files[0];
-  if(!file){return;}
-  const reader=new FileReader();
-  reader.onload=function(e){
-    try{
-      const data=JSON.parse(e.target.result);
-      let imported=[];
-      if(Array.isArray(data)) imported=data;
-      else if(data.memories&&Array.isArray(data.memories)) imported=data.memories;
-      else{showToast('ファイルの形式が正しくありません');return;}
-      const existingIds=new Set(memories.map(m=>m.id));
-      const newItems=imported.filter(m=>!existingIds.has(m.id));
-      memories=[...newItems,...memories];
-      saveLocal();
-      renderCards();
-      showToast('📂 '+newItems.length+'件を復元しました！');
-    }catch(e){showToast('読み込みに失敗しました');}
-    input.value='';
+function initReader(){
+ var box = $("epList");
+ EPLIST.forEach(function(e){
+  var b = el("button", "ep", e.t);
+  var m = parseInt(store("tk:" + e.id), 10) || 0;
+  if (m > 0) b.appendChild(el("small", "", "続きから読めます"));
+  b.onclick = function(){ openEp(e.id); };
+  box.appendChild(b);
+ });
+ $("rFile").onchange = function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+   var id = f.name.replace(/\.[^.]+$/, "");
+   var lines = String(r.result).replace(/\r/g, "").split("\n"), title = id, k = 0;
+   while (k < lines.length && !lines[k].replace(/\s/g, "")) k++;
+   if (lines[k] && lines[k].charAt(0) === "#"){ title = lines[k].replace(/^#+\s*/, "").replace(/\s+$/, ""); k++; }
+   renderEp(id, title, lines.slice(k).join("\n"));
   };
-  reader.readAsText(file,'utf-8');
+  r.readAsText(f, "utf-8");
+ };
+ $("rClose").onclick = function(){ stopRead(); $("rd").className = "rd"; };
+ $("rPlay").onclick = function(){ if (rd.playing) stopRead(); else speakFrom(rd.idx); };
+ $("rRate").onchange = function(){ if (rd.playing) speakFrom(rd.idx); };
+ $("rExport").onclick = exportJs;
+ var fs = parseInt(store("tk:fs"), 10) || 18;
+ $("rt").style.fontSize = fs + "px";
+ function size(d){ fs = Math.max(14, Math.min(28, fs + d)); $("rt").style.fontSize = fs + "px"; store("tk:fs", String(fs)); }
+ $("rMinus").onclick = function(){ size(-2); };
+ $("rPlus").onclick = function(){ size(2); };
+ $("rt").onclick = function(e){
+  var t = e.target, i = t.getAttribute && t.getAttribute("data-i");
+  if (i !== null && i !== undefined && i !== "") speakFrom(parseInt(i, 10));
+ };
 }
 
-function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-
-loadLocal();
-speechSynthesis.onvoiceschanged=()=>{};
+(function(){
+ buildChars();
+ buildSeasons();
+ initAccordion();
+ initReader();
+ initHero();
+ initReveal();
+})();
 </script>
 </body>
 </html>
