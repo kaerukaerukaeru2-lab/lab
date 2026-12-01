@@ -52,14 +52,14 @@ footer{margin-top:64px;padding:24px 0 40px;background:var(--navy);color:#cfdcec;
 </head>
 <body>
 <div id="app"></div>
-<script src="novels/kadenza/work.js"></script>
-<script src="novels/kadenza/lore.js"></script>
-<script src="novels/kadenza/story.js"></script>
+<script src="kadenza-work.js"></script>
+<script src="kadenza-lore.js"></script>
+<script src="kadenza-story.js"></script>
 <script>
 (function(){
 var app=document.getElementById('app');
 var W=window.WORK,L=window.LORE||[],C=window.LORE_CATS||[],S=window.STORY||[];
-if(!W){app.innerHTML='<div class="wrap"><p class="err">作品データが見つかりません。novels/kadenza/work.js の置き場所とファイル名（小文字）を確認してください。</p></div>';return}
+if(!W){app.innerHTML='<div class="wrap"><p class="err">作品データが見つかりません。kadenza-work.js の置き場所（kadenza.html と同じ場所）とファイル名を確認してください。</p></div>';return}
 document.title=W.title||document.title;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function wave(){var w=700,m=60,a='',b='',x;
