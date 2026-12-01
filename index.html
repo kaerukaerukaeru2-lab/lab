@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作品一覧</title>
+<style>
+:root{--ink:#1f2a44;--sky:#e6f2fb;--sky2:#bfe0f7;--blue:#3f8fe0;--mute:#566380}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.7;font-size:16px}
+header{padding:48px 16px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(24px,7vw,40px)}
+header p{margin:6px 0 0;color:var(--mute);font-size:14px}
+main{max-width:720px;margin:0 auto;padding:8px 16px 48px;display:grid;gap:14px}
+.card{display:block;background:#fff;border:2px solid var(--sky2);border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit}
+a.card:active{transform:scale(.99)}
+.card b{display:block;font-size:18px}
+.card span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.st{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;margin-top:8px;background:var(--blue);color:#fff}
+.card.soon{opacity:.65}
+.card.soon .st{background:#9aa6bd}
+footer{text-align:center;color:var(--mute);font-size:13px;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header><h1>作品一覧</h1><p>気になる作品を選んでください</p></header>
+<main id="list"></main>
+<footer>© たっちゃん</footer>
+<script src="novels/works.js"></script>
+<script>
+(function(){
+ var box = document.getElementById("list"), ws = window.WORKS || [], k, w, c, e;
+ if (!ws.length){ box.textContent = "作品データ（novels/works.js）が見つかりません。"; return; }
+ for (k = 0; k < ws.length; k++){
+  w = ws[k]; var open = w.status === "公開中";
+  c = document.createElement(open ? "a" : "div");
+  c.className = "card" + (open ? "" : " soon");
+  if (open) c.href = w.url || ("work.html?w=" + encodeURIComponent(w.id));
+  e = document.createElement("b"); e.textContent = w.title; c.appendChild(e);
+  e = document.createElement("span"); e.textContent = w.sub || ""; c.appendChild(e);
+  e = document.createElement("i"); e.className = "st"; e.style.fontStyle = "normal"; e.textContent = w.status; c.appendChild(e);
+  box.appendChild(c);
+ }
+})();
+</script>
+</body>
+</html>
