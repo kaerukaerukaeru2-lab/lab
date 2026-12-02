@@ -3,7 +3,7 @@
    準備中の作品は、リンクなしで表示される */
 window.WORKS = [
  {id:"tadakoi", url:"tadakoi_v18.html", title:"ただの小鳥な相棒は、実はガチ恋天使です", sub:"軽快コメディ＆冒険ファンタジー｜全5シーズン・全65話 完結", status:"公開中"},
- {id:"gaiarth", title:"軌道方舟ガイアース（仮）", sub:"ハードSF｜全14章｜設定資料を公開中", status:"公開中"},
+ {id:"gaiarth", title:"軌道方舟ガイアース", sub:"ハードSF｜全14章｜設定資料を公開中", status:"公開中"},
  {id:"kadenza", title:"揺らぎのカデンツァ", sub:"Cadenza of Fluctuation｜アニメ的 複座機SF｜全14章 完結", status:"公開中"},
  {id:"contract-breaker", title:"契約解除師（Contract Breaker）", sub:"ファンタジー", status:"準備中"},
  {id:"cylinder", title:"10光年四方の檻：シリンダー野良アウトロー・バディ編", sub:"ハードSFシナリオ", status:"準備中"}
