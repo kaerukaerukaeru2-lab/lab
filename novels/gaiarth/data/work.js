@@ -111,3 +111,6 @@ window.WORK = {
   }
  ]
 };
+
+/* ガイアースは宇宙SFなので、ヒーローの雲アニメを消す */
+(function(){var s=document.createElement("style");s.textContent=".cloud{display:none!important}";document.head.appendChild(s);})();
