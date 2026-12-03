@@ -70,8 +70,8 @@ window.WORK = {
    "r": "セラフ隊パイロット・24歳",
    "c": "#d98a3a",
    "i": "志",
-   "img": "",
-   "full": "",
+   "img": "shimura.webp",
+   "full": "shimura_cut.webp",
    "d": "セラフ隊の若手パイロット。"
   },
   {
