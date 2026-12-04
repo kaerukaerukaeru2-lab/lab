@@ -144,6 +144,12 @@ h3.bmh{font-size:18px;margin:22px 0 10px}
 .hero.wave{background:linear-gradient(var(--sky2),var(--sky))}
 .hero.wave .cloud,.hero.wave .bird{display:none}
 .hero.wave .hero-in{max-width:680px}
+.hero.dark .cloud,.hero.dark .bird{display:none}
+.cloud,.bird{display:none!important}
+.hero.dark.has-img .hero-in{background:rgba(8,16,36,.52);color:#fff;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.hero.dark .btn{border:1px solid rgba(255,255,255,.55)}
+.hero.dark.has-img h1 .b{text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.hero.dark.has-img .lead{text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .wavesvg{display:block;width:100%;height:auto;margin:26px 0 0}
 .wavesvg path{fill:none;stroke-width:2.4;stroke-linecap:round}
 </style>
@@ -198,7 +204,7 @@ h3.bmh{font-size:18px;margin:22px 0 10px}
 <p class="en">NOVEL</p><h2>小説を読む</h2>
 <div id="epList"></div>
 <h3 class="bmh">栞</h3><div id="bmMain" style="margin-bottom:18px"></div>
-<div class="note" style="margin-bottom:12px"><b>まとめて書き出し（シーズン単位）</b><br>MDを一度に選ぶと、s1.js のようなjsを1個作ります。ファイル名は何でもOKで、話数は本文の「第N話」から読み取ります。できたjsを novels/" + W + "/data/ に置いてください。<br><label>書き出すシーズン：<select id="rSeason" style="font:inherit;padding:4px 8px;border-radius:8px"><option value="s1">シーズン1</option><option value="s2">シーズン2</option><option value="s3">シーズン3</option><option value="s4">シーズン4</option><option value="s5">シーズン5</option></select></label><br><input type="file" id="rBatch" multiple accept=".md,.txt,text/plain,text/markdown"></div>
+<div class="note" style="margin-bottom:12px"><b>まとめて書き出し（シーズン単位）</b><br>MDを一度に選ぶと、s1.js のようなjsを1個作ります。ファイル名は何でもOKで、話数は本文の「第N話」から読み取ります。できたjsを novels/（作品のフォルダ名）/data/ に置いてください。<br><label>書き出すシーズン：<select id="rSeason" style="font:inherit;padding:4px 8px;border-radius:8px"><option value="s1">シーズン1</option><option value="s2">シーズン2</option><option value="s3">シーズン3</option><option value="s4">シーズン4</option><option value="s5">シーズン5</option></select></label><br><input type="file" id="rBatch" multiple accept=".md,.txt,text/plain,text/markdown"></div>
 <div class="note"><b>MDファイルを開く</b><br>端末のMD／txtをそのまま読めます。読み上げもできます。ファイル名は s1e02.md のように話ごとのIDにしてください。<input type="file" id="rFile" accept=".md,.txt,text/plain,text/markdown"></div>
 </div></section>
 
@@ -221,7 +227,8 @@ h3.bmh{font-size:18px;margin:22px 0 10px}
 var W = window.WORK_ID, WK = window.WORK || {}, BASE = "novels/" + W + "/";
 var KP = (W === "tadakoi") ? KP + "" : W + ":";
 function P(x){ return x ? BASE + "img/" + x : ""; }
-var HERO_IMG = P(WK.heroImg);
+var HERO_PORTRAIT = !!(WK.heroImgM && window.innerHeight > window.innerWidth);
+var HERO_IMG = P(HERO_PORTRAIT ? WK.heroImgM : WK.heroImg);
 var CHARS = (WK.chars || []).map(function(c){ c.img = P(c.img); if (c.full) c.full = P(c.full); return c; });
 var SEASONS = WK.seasons || [];
 var HERO_CHARS = WK.heroChars || [];
@@ -347,6 +354,7 @@ function applyWork(){
  for (k = 0; k < (WK.about || []).length; k++){ p = document.createElement("p"); p.innerHTML = WK.about[k]; ab.appendChild(p); }
  $("wFoot").textContent = WK.footer || "";
  if (WK.theme){ var rt = document.documentElement.style, tk; for (tk in WK.theme) rt.setProperty("--" + tk, WK.theme[tk]); }
+ if (WK.heroDark) $("hero").className += " dark";
  if (!WK.heroImg && !(WK.heroChars && WK.heroChars.length)){
   var hh = $("hero"), w = 700, m = 60, a = "", b = "", x;
   hh.className += " wave";
@@ -462,6 +470,7 @@ function initHero(){
  t.onload = function(){
   var h = $("hero");
   h.style.backgroundImage = "url(" + HERO_IMG + ")";
+  var hp = (HERO_PORTRAIT && WK.heroPosM) || WK.heroPos; if (hp) h.style.backgroundPosition = hp;
   h.className += " has-img";
  };
  if (HERO_IMG) t.src = HERO_IMG;
