@@ -18,6 +18,8 @@ window.WORK = {
  "footer": "© 揺らぎのカデンツァ　まいちゅん",
  "heroImg": "hero.webp",
  "heroPos": "70% center",
+ "heroImgM": "hero_m.webp",
+ "heroPosM": "50% center",
  "heroDark": true,
  "heroChars": [
   {
