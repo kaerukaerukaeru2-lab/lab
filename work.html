@@ -43,6 +43,7 @@ h1 .b{display:block;font-size:clamp(26px,8.4vw,64px);color:var(--blue);text-shad
 .stage{position:relative;flex:1 1 auto;width:100%;max-width:720px;min-height:250px;margin-top:12px;pointer-events:none;z-index:0}
 .stage img{position:absolute;bottom:0;right:2%;height:100%;width:auto;max-width:96%;object-fit:contain;object-position:right bottom;opacity:0;transition:opacity .9s;filter:drop-shadow(0 6px 10px rgba(31,42,68,.28))}
 .stage img.on{opacity:1}
+.stage.left img{right:auto;left:2%;object-position:left bottom}
 .dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:4px;z-index:2}
 .dots button{width:30px;height:30px;border:0;background:none;cursor:pointer;position:relative;padding:0}
 .dots button:before{content:"";position:absolute;left:9px;top:9px;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 2px rgba(31,42,68,.25)}
@@ -148,7 +149,7 @@ h3.bmh{font-size:18px;margin:22px 0 10px}
 .cloud,.bird{display:none!important}
 .hero.dark.has-img .hero-in{background:rgba(8,16,36,.52);color:#fff;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .hero.dark .btn{border:1px solid rgba(255,255,255,.55)}
-.hero.dark.has-img h1 .b{text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.hero.dark.has-img h1 .b{color:var(--hero-b,var(--blue));text-shadow:2px 2px 0 rgba(0,0,0,.45)}
 .hero.dark.has-img .lead{text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .wavesvg{display:block;width:100%;height:auto;margin:26px 0 0}
 .wavesvg path{fill:none;stroke-width:2.4;stroke-linecap:round}
@@ -429,7 +430,7 @@ function initStage(){
  function ready(){
   var list = res.filter(function(x){ return x; });
   if (!list.length) return;
-  var st = el("div", "stage"), dots = el("div", "dots"), btns = [], cur = 0, timer = null, k;
+  var st = el("div", "stage" + (WK.heroSide === "left" ? " left" : "")), dots = el("div", "dots"), btns = [], cur = 0, timer = null, k;
   list.forEach(function(im, i){
    st.appendChild(im);
    var b = el("button");
