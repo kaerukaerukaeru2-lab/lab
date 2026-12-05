@@ -16,9 +16,20 @@ window.WORK = {
   "全52話・4シーズンの物語の、設定資料を公開しています。"
  ],
  "footer": "© 契約解除師　まいちゅん",
- "heroImg": "",
- "heroChars": [],
+ "heroImg": "hero.webp",
+ "heroPos": "50% center",
+ "heroImgM": "hero_m.webp",
+ "heroPosM": "50% center",
+ "heroDark": true,
+ "heroSide": "left",
+ "heroChars": [
+  {
+   "k": "ruud",
+   "n": "ルード・アナライズ"
+  }
+ ],
  "theme": {
+  "hero-b": "#f0d089",
   "green": "#2f5d50",
   "yellow": "#d9a441",
   "blue": "#4a7c9b",
