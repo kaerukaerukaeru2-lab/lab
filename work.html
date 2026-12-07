@@ -356,7 +356,7 @@ function applyWork(){
  $("wFoot").textContent = WK.footer || "";
  if (WK.theme){ var rt = document.documentElement.style, tk; for (tk in WK.theme) rt.setProperty("--" + tk, WK.theme[tk]); }
  if (WK.heroDark) $("hero").className += " dark";
- if (!WK.heroImg && !(WK.heroChars && WK.heroChars.length)){
+ if (!WK.heroImg && !WK.heroPlain && !(WK.heroChars && WK.heroChars.length)){
   var hh = $("hero"), w = 700, m = 60, a = "", b = "", x;
   hh.className += " wave";
   for (x = 0; x <= w; x += 4){ a += (x ? "L" : "M") + x + " " + (m + 40 * Math.sin(x / w * Math.PI * 6)).toFixed(1); b += (x ? "L" : "M") + x + " " + (m + 40 * Math.sin(x / w * Math.PI * 8)).toFixed(1); }
