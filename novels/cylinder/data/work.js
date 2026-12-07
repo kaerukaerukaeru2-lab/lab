@@ -16,8 +16,7 @@ window.WORK = {
   "全52話・4シーズンの物語の、設定資料を公開しています。目標は、シリンダー内にマイホームとドックを持つ権利を買うこと。お金と船と、ちょっとした恋の話です。"
  ],
  "footer": "© 10光年四方の檻　まいちゅん",
- "heroImg": "",
- "heroPlain": true,
+ "heroImg": "hero.webp",
  "heroChars": [
   {
    "k": "jido",
@@ -135,5 +134,10 @@ window.WORK = {
    "s": "元ボディ、ドック建設権、日々が続く（40〜52話・完結）",
    "st": "全13話"
   }
- ]
+ ],
+ "heroImgM": "hero_m.webp",
+ "heroPos": "50% center",
+ "heroPosM": "50% center",
+ "heroDark": true,
+ "heroSide": "left"
 };
