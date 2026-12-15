@@ -7,5 +7,5 @@ window.WORKS = [
  {id:"kadenza", title:"揺らぎのカデンツァ", sub:"Cadenza of Fluctuation｜アニメ的 複座機SF｜全14章 完結", status:"公開中"},
  {id:"contract-breaker", title:"契約解除師（Contract Breaker）", sub:"Contract Breaker｜ファンタジー｜全52話（設定資料を公開中）", status:"公開中"},
 {id:"cylinder", title:"10光年四方の檻：シリンダー野良アウトロー・バディ編", sub:"ハードSF｜全4シーズン・全52話 完結", status:"公開中"},
+ { id: "simulacra", title: "無垢のシミュラクラ", sub: "SFアニメ台本・全3シーズン41話", status: "公開中" },
 ];
-  { id: "simulacra", title: "無垢のシミュラクラ", sub: "SFアニメ台本・全3シーズン41話", status: "公開中" },
